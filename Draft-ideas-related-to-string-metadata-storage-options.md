@@ -12,7 +12,8 @@ Basically, the following six outcomes are possible when it comes to representing
    - this may be the case where a user types the string into an HTML form field and the producer computes the language and direction from the DOM
    - it could also happen if the data source contained fields or datatypes that indicate both language and direction
 2. **neither language nor base direction are known**
-   - this is likely if the strings are extracted from an existing JSON file containing plain text strings
+   - this is likely if the strings are extracted from an existing JSON file containing plain text strings or from a CSV file
+   - this would also be the case if strings are extracted from a data format that allowed for language to be associated with strings, but the content developer didn't use that feature
 3. **language is known, but base direction is not**
    - this may be the case for strings extracted from a JSON-LD database where language information has been provided
    - it is not likely to be the case for HTML forms, since it will usually be possible to detect the base language by obtaining computed values from the DOM, or by first-strong heuristics
@@ -56,3 +57,6 @@ In this scenario, only the language of the string is stored. The consumer ascert
    - here is another problem
    - where, say, a Hebrew string is inserted into a form field on an English page, it is still possible to derive the necessary base direction for the string (by first-strong heuristics, or by users manually setting the direction of the form field), but relying on incorrect language information to derive the base direction from storage would produce the wrong result when a consumer uses that string.
 
+Consumers receiving strings that have been stored in this way must be required to extract direction information by looking up the script used by a language (which will typically not be expressed explicitly), and then deriving a direction consistent with that script. If the data format used to store the strings doesn't place that requirement on consumers, then it is likely that many consumers will not do it.
+
+Consumers will also need to regularly update their behaviour as and when new languages are added to BCP47.
