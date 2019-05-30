@@ -1,6 +1,6 @@
 These notes look at scenarios for managing information about base direction for plain text strings.
 
-# Where strings come from, and what comes with them
+## Where strings come from, and what comes with them
 
 Strings may originate in various ways and in various contexts. Those contexts may or may not carry information about language and base direction.  
 
@@ -23,11 +23,11 @@ Basically, the following six outcomes are possible when it comes to representing
 
 
 
-# Worked examples for storing metadata
+## Worked examples for storing metadata
 
 These worked examples test how various approaches to storing metadata would manage to produce the correct base direction for each of the above scenarios.
 
-## Relying on BCP47 language tags to ascertain base direction
+### Relying on BCP47 language tags to ascertain base direction
 
 In this scenario, only the language of the string is stored. The consumer ascertains the base direction for a string by looking at the BCP47 language tag for that string (which may be set for the whole resource, and overridden for specific strings) and associating the language with a script, and then associating a script with a base direction.
 
