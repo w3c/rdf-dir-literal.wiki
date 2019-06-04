@@ -49,7 +49,7 @@ In this scenario, only the language of the string is stored. The consumer ascert
 
 4. language is NOT known, but base direction is known.
    - here we hit a problem, since BCP47 has no way to represent direction alone, and fudging by using an arbitrary script subtag such as ```"mystring"@und-Arab"``` is misrepresenting the data (it might be Hebrew, or Thaana, etc)
-   - presumably the best we can do is omit the information, or add it retrospectively, and ask the consumer to apply first-strong heuristics to guess at the base direction
+   - presumably the best we can do, other than add the language information retrospectively, is omit the information and ask the consumer to apply first-strong heuristics to guess at the base direction
    - here we lose valuable information that actually exists, because we don't have a separate field to store direction
 
 5. language is incorrect, but base direction is known
