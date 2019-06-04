@@ -50,10 +50,11 @@ In this scenario, only the language of the string is stored. The consumer ascert
 4. language is NOT known, but base direction is known.
    - here we hit a problem, since BCP47 has no way to represent direction alone, and fudging by using an arbitrary script subtag such as ```"mystring"@und-Arab"``` is misrepresenting the data (it might be Hebrew, or Thaana, etc)
    - presumably the best we can do, other than add the language information retrospectively, is omit the information and ask the consumer to apply first-strong heuristics to guess at the base direction
-   - here we lose valuable information that actually exists, because we don't have a separate field to store direction
+   - note that here we lose valuable information that actually exists, because we don't have a separate way to store direction.
 
 5. language is incorrect, but base direction is known
-   - here is another problem: imagine, for example, that a user types a Hebrew string into a form field on an English page.  It is still possible to derive the necessary base direction for the string (by running first-strong heuristics against the input text, or by users manually setting the direction of the form field), however the language information (derived from that of the surrounding English form) will be incorrect.  If the language tag is the only thing that is captured, the consumer will get the wrong message about base direction, and all such input text will be incorrectly rendered.
+   - here is another problem: imagine, for example, that a user types a Hebrew string into a form field on an English page.  It is still possible to derive the necessary base direction for the string (by running first-strong heuristics against the input text, or by users manually setting the direction of the form field), however the language information (derived from that of the surrounding English form) will be incorrect.  If the language tag is the only thing that is stored, the consumer will get the wrong message about base direction, and all these strings will be incorrectly rendered.
+   - what’s important to note is that if it were possible to store the base direction separately from the language, then this problem would not arise (although operations related to language, such as font application, would of course still be problematic).
 
 Consumers receiving strings that have been stored in this way must be required to extract direction information by looking up the script used by a language (which will typically not be expressed explicitly), and then deriving a direction consistent with that script. If the data format used to store the strings doesn't place that requirement on consumers, then it is likely that many consumers will not do it.
 
