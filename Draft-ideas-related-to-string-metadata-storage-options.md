@@ -32,6 +32,12 @@ These worked examples test how various approaches to storing metadata would mana
 
 In this scenario, only the language of the string is stored. The consumer ascertains the base direction for a string by looking at the BCP47 language tag for that string (which may be set for the whole resource, and overridden for specific strings) and associating the language with a script, and then associating a script with a base direction.
 
+BCP47 language tags are usually as short as possible. For example, Hebrew should normally be just `he`, and not `he-Hebr`.  In fact, BCP47 has a script suppression rule for Hebrew.  
+
+If a language can be written in more than one script, however, the script tag should be added, so that the directional information is clear, eg. Azeri can be written in Latin, Cyrillic, and Arabic scripts, and in the latter case `az-Arab` should be used to clearly indicate the necessary base direction. Script subtags should also be used for unusual circumstances where the script used for text in a particular language is not that usually used, eg. `he-Latn`.  
+
+Note that the script subtag is not always the last, or the second, item in a language tag, however the subtag length constraints in BCP47 (4 characters for script subtags) can help in locating it.  However, a list that derives direction from language tags may need to consider multiple subtags in some cases, such as az-IQ (Azeri used in Iraq).
+
 1. both language and base direction are known.  
    - store the  language information and rely on that to carry information about the direction to the consumer
    - eg.  ```"mystring"@ar``` 
@@ -58,4 +64,4 @@ In this scenario, only the language of the string is stored. The consumer ascert
 
 Consumers receiving strings that have been stored in this way must be required to extract direction information by looking up the script used by a language (which will typically not be expressed explicitly), and then deriving a direction consistent with that script. If the data format used to store the strings doesn't place that requirement on consumers, then it is likely that many consumers will not do it.
 
-Consumers will also need to regularly update their behaviour as and when new languages are added to BCP47.
+A possibly significant problem with this approach is that the list of languages that represent text written in RTL scripts is not easy to define, and is potentially quite long.  In addition, consumers will need to regularly update their behaviour as and when new languages are added to BCP47.
