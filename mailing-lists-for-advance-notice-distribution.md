@@ -1,0 +1,3 @@
+- semantic-web@w3.org
+- public-linked-json@w3.org
+- public-schemaorg@w3.org (?)
