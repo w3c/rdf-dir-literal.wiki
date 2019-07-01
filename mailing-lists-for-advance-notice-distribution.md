@@ -3,4 +3,4 @@
 - public-rdf-text@w3.org
 - public-sparql-12@w3.org
 - public-json-ld-wg@w3.org
-- public-schemaorg@w3.org (?)
+- public-vc-wg@w3.org
